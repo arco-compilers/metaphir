@@ -103,6 +103,8 @@ public:
   /// matched by Operand.
   static uint16_t getEdgeKey(instruction::InstructionID User,
                              instruction::InstructionID Operand) {
+    static_assert(instruction::NumInstructionIDs <= 64,
+                  "an edge key has six bits for the operand's matcher");
     return uint16_t(User) * 64 + Operand;
   }
   /// The instruction matchers of an edge or sibling key.

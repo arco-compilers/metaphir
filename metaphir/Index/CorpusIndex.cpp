@@ -96,10 +96,12 @@ std::optional<FileStamp> FileStamp::of(StringRef Path) {
 
 uint64_t IndexedFunction::hashName(StringRef Name) { return xxh3_64bits(Name); }
 
-IndexedModule IndexedModule::compute(StringRef Path, const Module &Module,
+IndexedModule IndexedModule::compute(StringRef Path, FileStamp Stamp,
+                                     const Module &Module,
                                      const FeatureOptions &Options) {
   IndexedModule Indexed;
   Indexed.Path = Path.str();
+  Indexed.Stamp = Stamp;
   Indexed.Parsed = true;
   // Merging ands whether each function has value facts.
   Indexed.Summary.HasValueFacts = Options.ValueFacts;
@@ -126,12 +128,12 @@ IndexedModule::computeFile(StringRef Root, StringRef Path,
   LLVMContext Context;
   SMDiagnostic Diag;
   std::unique_ptr<Module> M = parseIRFile(FullPath, Diag, Context);
-  IndexedModule Indexed;
+  FileStamp Stamp = stampOf(Status);
   if (M)
-    Indexed = IndexedModule::compute(Path, *M, Options);
-  else
-    Indexed.Path = Path.str();
-  Indexed.Stamp = stampOf(Status);
+    return compute(Path, Stamp, *M, Options);
+  IndexedModule Indexed;
+  Indexed.Path = Path.str();
+  Indexed.Stamp = Stamp;
   return Indexed;
 }
 

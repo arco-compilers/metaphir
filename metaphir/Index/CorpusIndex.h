@@ -62,8 +62,10 @@ struct IndexedModule {
   FunctionFeatures Summary;
   std::vector<IndexedFunction> Functions;
 
-  /// Indexes Module, read from the file at Path (relative to the corpus).
-  static IndexedModule compute(StringRef Path, const Module &Module,
+  /// Indexes Module, read from the file at Path (relative to the corpus)
+  /// when it had Stamp.
+  static IndexedModule compute(StringRef Path, FileStamp Stamp,
+                               const Module &Module,
                                const FeatureOptions &Options = {});
   /// Indexes the file at Path, relative to Root: its stamp, and, when it
   /// parses, its functions.
