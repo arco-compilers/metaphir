@@ -221,9 +221,11 @@ TEST_F(ConstraintCoercionTest, NamesEveryTargetOfAFailedCoercion) {
 // A value array coerces to the array of its values' texts.
 TEST_F(ConstraintCoercionTest, CoercesValueArraysToTexts) {
   llvm::LLVMContext LLVMContext;
-  llvm::Constant *One = ConstantInt::get(llvm::Type::getInt32Ty(LLVMContext), 1);
-  Expected<ConstraintValue> Result = coerce(
-      ConstraintValue::getValueArray({One, One}), ConstraintValue::StringArray, zero());
+  llvm::Constant *One =
+      ConstantInt::get(llvm::Type::getInt32Ty(LLVMContext), 1);
+  Expected<ConstraintValue> Result =
+      coerce(ConstraintValue::getValueArray({One, One}),
+             ConstraintValue::StringArray, zero());
   ASSERT_TRUE(bool(Result));
   EXPECT_EQ(Result->getStringArray().size(), 2u);
   EXPECT_EQ(Result->getStringArray()[0], "1");
@@ -237,14 +239,21 @@ TEST_F(ConstraintCoercionTest, ComparesArraysAndKnownBits) {
   auto equal = [&](ConstraintValue L, ConstraintValue R) {
     return cantFail(evaluateEquality(std::move(L), std::move(R), zero()));
   };
-  EXPECT_TRUE(equal(ConstraintValue::getTypeArray({I32}), ConstraintValue::getTypeArray({I32})));
-  EXPECT_FALSE(equal(ConstraintValue::getTypeArray({I32}), ConstraintValue::getTypeArray({})));
-  EXPECT_TRUE(equal(ConstraintValue::getValueArray({One}), ConstraintValue::getValueArray({One})));
-  EXPECT_FALSE(equal(ConstraintValue::getValueArray({One}), ConstraintValue::getValueArray({})));
-  EXPECT_TRUE(equal(ConstraintValue::getStringArray({"a"}), ConstraintValue::getStringArray({"a"})));
-  EXPECT_FALSE(equal(ConstraintValue::getStringArray({"a"}), ConstraintValue::getStringArray({"b"})));
+  EXPECT_TRUE(equal(ConstraintValue::getTypeArray({I32}),
+                    ConstraintValue::getTypeArray({I32})));
+  EXPECT_FALSE(equal(ConstraintValue::getTypeArray({I32}),
+                     ConstraintValue::getTypeArray({})));
+  EXPECT_TRUE(equal(ConstraintValue::getValueArray({One}),
+                    ConstraintValue::getValueArray({One})));
+  EXPECT_FALSE(equal(ConstraintValue::getValueArray({One}),
+                     ConstraintValue::getValueArray({})));
+  EXPECT_TRUE(equal(ConstraintValue::getStringArray({"a"}),
+                    ConstraintValue::getStringArray({"a"})));
+  EXPECT_FALSE(equal(ConstraintValue::getStringArray({"a"}),
+                     ConstraintValue::getStringArray({"b"})));
   llvm::KnownBits Bits(8);
-  EXPECT_TRUE(equal(ConstraintValue::getKnownBits(Bits), ConstraintValue::getKnownBits(Bits)));
+  EXPECT_TRUE(equal(ConstraintValue::getKnownBits(Bits),
+                    ConstraintValue::getKnownBits(Bits)));
 }
 
 } // namespace

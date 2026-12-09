@@ -1,4 +1,5 @@
-//===- PredicateKeyword.h - The predicates of predicate keywords -*- C++ -*-===//
+//===- PredicateKeyword.h - The predicates of predicate keywords -*- C++
+//-*-===//
 //
 // The CmpInst::Predicates that the predicate keywords ('slt', 'ugt', ...)
 // spell, generated from KeywordConstants.td (PredicateKeywords.inc). Apart

@@ -1,6 +1,6 @@
+#include "metaphir/Web/WebIndex.h"
 #include "metaphir/Index/FeatureCoding.h"
 #include "metaphir/Index/Postings.h"
-#include "metaphir/Web/WebIndex.h"
 #include "metaphir/Web/Zstd.h"
 #include "llvm/Config/llvm-config.h"
 #include "llvm/Support/raw_ostream.h"
@@ -67,7 +67,8 @@ std::string keyRecords(ArrayRef<PostingRecord> Records) {
   return Bytes;
 }
 
-PostingRecord record(PostingKey::KeyKind Kind, uint64_t Value, uint64_t Offset) {
+PostingRecord record(PostingKey::KeyKind Kind, uint64_t Value,
+                     uint64_t Offset) {
   PostingRecord Record;
   Record.Key = PostingKey{Kind, Value};
   Record.Count = 1;
@@ -151,8 +152,7 @@ TEST(WebHeaderTest, RejectsOtherFeatureSchemas) {
 
 TEST(WebHeaderTest, RejectsCountsThatDoNotAddUp) {
   WebHeader TooMany = sampleHeader();
-  TooMany.Modules = {WebModule{"a.bc", 0, UINT32_MAX},
-                     WebModule{"b.bc", 0, 1}};
+  TooMany.Modules = {WebModule{"a.bc", 0, UINT32_MAX}, WebModule{"b.bc", 0, 1}};
   EXPECT_EQ(headerError(bytesOf(TooMany)),
             "published corpus header: too many functions");
 
@@ -213,7 +213,8 @@ TEST(WebIndexTest, FindsPostingsInTheirBlock) {
   Cache.add(WebFile::Keys, 0, Records);
 
   auto Find = [&](PostingKey Key) {
-    Expected<std::optional<WebPosting>> Posting = Index->findPosting(Key, Cache);
+    Expected<std::optional<WebPosting>> Posting =
+        Index->findPosting(Key, Cache);
     EXPECT_TRUE(static_cast<bool>(Posting)) << toString(Posting.takeError());
     return Posting ? std::move(*Posting) : std::nullopt;
   };
@@ -221,7 +222,8 @@ TEST(WebIndexTest, FindsPostingsInTheirBlock) {
   EXPECT_FALSE(Find(PostingKey{PostingKey::Instruction, 1}));
   EXPECT_FALSE(Find(PostingKey{PostingKey::Instruction, 3}));
   // A key's list ends where the next key's starts.
-  std::optional<WebPosting> First = Find(PostingKey{PostingKey::Instruction, 0});
+  std::optional<WebPosting> First =
+      Find(PostingKey{PostingKey::Instruction, 0});
   ASSERT_TRUE(First.has_value());
   EXPECT_EQ(First->List.Offset, 0u);
   EXPECT_EQ(First->List.Size, 4u);

@@ -38,10 +38,9 @@ Location getLocation(MLIRContext *Context, const SourceMgr &SM, SMRange Range) {
     Fallback = FileLineColLoc::get(Context, Name, Line, Column);
   }
   SMLoc End = Range.End.isValid() ? Range.End : Range.Start;
-  return FusedLoc::get(Context,
-                       {pointerLoc(Range.Start, Fallback),
-                        pointerLoc(End, Fallback)},
-                       StringAttr::get(Context, "mpir.range"));
+  return FusedLoc::get(
+      Context, {pointerLoc(Range.Start, Fallback), pointerLoc(End, Fallback)},
+      StringAttr::get(Context, "mpir.range"));
 }
 
 /// The range of a location getLocation made, if Loc is one.

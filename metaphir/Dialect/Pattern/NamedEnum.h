@@ -69,8 +69,8 @@ mlir::FailureOr<EnumT> parseEnumerator(mlir::AsmParser &Parser) {
   for (auto [Index, Each] : enumerate(EnumNames<EnumT>::names()))
     if (Each == Name)
       return EnumT(Index);
-  return Parser.emitError(Loc) << "expected " << EnumNames<EnumT>::What
-                               << ", got: " << Name;
+  return Parser.emitError(Loc)
+         << "expected " << EnumNames<EnumT>::What << ", got: " << Name;
 }
 
 /// Prints the name of an enumerator.
@@ -83,7 +83,8 @@ void printEnumerator(mlir::AsmPrinter &Printer, EnumT Value) {
 }
 
 // The sorts are spelled by their keywords.
-template <> mlir::FailureOr<Sort> parseEnumerator<Sort>(mlir::AsmParser &Parser);
+template <>
+mlir::FailureOr<Sort> parseEnumerator<Sort>(mlir::AsmParser &Parser);
 template <> void printEnumerator<Sort>(mlir::AsmPrinter &Printer, Sort Value);
 template <> inline bool isEnumerator(Sort Value) {
   return unsigned(Value) < NumSorts;

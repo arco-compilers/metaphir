@@ -47,15 +47,15 @@ struct PostingRecord {
 
 /// The posting keys of a function's features.
 template <typename Callback>
-void forEachPostingKey(const FunctionFeatures &Features, Callback Add) {
+void forEachPostingKey(const FunctionFeatures &Features, Callback Cb) {
   for (uint64_t IDs = Features.Instructions; IDs; IDs &= IDs - 1)
-    Add(PostingKey{PostingKey::Instruction, uint64_t(llvm::countr_zero(IDs))});
+    Cb(PostingKey{PostingKey::Instruction, uint64_t(llvm::countr_zero(IDs))});
   for (uint16_t Edge : Features.Edges)
-    Add(PostingKey{PostingKey::Edge, Edge});
+    Cb(PostingKey{PostingKey::Edge, Edge});
   for (uint16_t Sibling : Features.Siblings)
-    Add(PostingKey{PostingKey::Sibling, Sibling});
+    Cb(PostingKey{PostingKey::Sibling, Sibling});
   for (uint64_t Global : Features.Globals)
-    Add(PostingKey{PostingKey::Global, Global});
+    Cb(PostingKey{PostingKey::Global, Global});
 }
 
 /// Reads the list of Count function numbers that starts at Offset in Lists;

@@ -21,8 +21,8 @@ bool isStringArrayLike(const ConstraintValue &V);
 
 // Table-driven coercion dispatch. Converts V into the target kind when an
 // admissible coercion exists, and returns a structured error otherwise. The
-// admissible conversions are listed in IR/Constraint/ConstraintCoercions.td; each
-// destination kind owns its acceptance policy in a dedicated converter.
+// admissible conversions are listed in IR/Constraint/ConstraintCoercions.td;
+// each destination kind owns its acceptance policy in a dedicated converter.
 bool canCoerceTo(const ConstraintValue &V, ConstraintValue::ValueKind Target);
 Expected<ConstraintValue> coerce(ConstraintValue V,
                                  ConstraintValue::ValueKind Target,

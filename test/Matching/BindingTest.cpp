@@ -51,9 +51,9 @@ TEST_F(BindingTest, PrintsEveryKindOfValue) {
   EXPECT_EQ(print(Binding(CmpInst::ICMP_ULT), nullptr), "ult");
   EXPECT_EQ(print(Binding(Intrinsic::ctlz), nullptr), "llvm.ctlz");
   EXPECT_EQ(print(Binding(APInt(8, 5)), nullptr), "5");
-  EXPECT_EQ(print(Binding(APSInt(APInt(8, 255), /*isUnsigned=*/false)),
-                  nullptr),
-            "-1");
+  EXPECT_EQ(
+      print(Binding(APSInt(APInt(8, 255), /*isUnsigned=*/false)), nullptr),
+      "-1");
   EXPECT_EQ(print(Binding(true), nullptr), "true");
   EXPECT_EQ(print(Binding(false), nullptr), "false");
 }

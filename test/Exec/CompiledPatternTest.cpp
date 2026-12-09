@@ -19,8 +19,8 @@ std::string compileErrors(StringRef Source, bool &Compiled) {
 
 TEST(CompiledPatternTest, RejectsBindingsThatOrSelfLeavesUnbound) {
   bool Compiled = true;
-  std::string Errors =
-      compileErrors("%z = zext:o i?n ?x to i32\n%r = add i32 %z, 1\n", Compiled);
+  std::string Errors = compileErrors(
+      "%z = zext:o i?n ?x to i32\n%r = add i32 %z, 1\n", Compiled);
   EXPECT_FALSE(Compiled);
   EXPECT_NE(Errors.find("prog: pattern:1:"), std::string::npos) << Errors;
 }
@@ -35,8 +35,9 @@ TEST(CompiledPatternTest, CompilesGoodPatterns) {
 TEST(CompiledPatternTest, ReportsFilesThatCannotBeRead) {
   std::string Errors;
   raw_string_ostream OS(Errors);
-  EXPECT_EQ(CompiledPattern::compileFile("/nonexistent/pattern.mpir", OS, "prog"),
-            nullptr);
+  EXPECT_EQ(
+      CompiledPattern::compileFile("/nonexistent/pattern.mpir", OS, "prog"),
+      nullptr);
   OS.flush();
   EXPECT_NE(Errors.find("cannot read file"), std::string::npos) << Errors;
 }

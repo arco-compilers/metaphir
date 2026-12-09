@@ -68,7 +68,7 @@ TEST(OpcodePredicatesTest, FlagsOnTheirInstructions) {
       ret i32 %s
     }
   )",
-                                                           Context);
+                                                          Context);
   ASSERT_NE(M, nullptr);
   using instruction_flag::FlagID;
 
@@ -77,24 +77,34 @@ TEST(OpcodePredicatesTest, FlagsOnTheirInstructions) {
   EXPECT_TRUE(hasSemanticFlag(FlagID::F_nuw, *firstInstruction(*M, "add")));
   EXPECT_TRUE(hasSemanticFlag(FlagID::F_exact, *firstInstruction(*M, "udiv")));
   EXPECT_TRUE(hasSemanticFlag(FlagID::F_disjoint, *firstInstruction(*M, "or")));
-  EXPECT_TRUE(hasSemanticFlag(FlagID::F_volatile, *firstInstruction(*M, "load")));
-  EXPECT_TRUE(hasSemanticFlag(FlagID::F_volatile, *firstInstruction(*M, "store")));
-  EXPECT_TRUE(hasSemanticFlag(FlagID::F_inbounds, *firstInstruction(*M, "gep")));
+  EXPECT_TRUE(
+      hasSemanticFlag(FlagID::F_volatile, *firstInstruction(*M, "load")));
+  EXPECT_TRUE(
+      hasSemanticFlag(FlagID::F_volatile, *firstInstruction(*M, "store")));
+  EXPECT_TRUE(
+      hasSemanticFlag(FlagID::F_inbounds, *firstInstruction(*M, "gep")));
   EXPECT_TRUE(hasSemanticFlag(FlagID::F_nusw, *firstInstruction(*M, "gep")));
   EXPECT_TRUE(hasSemanticFlag(FlagID::F_nuw, *firstInstruction(*M, "gep")));
   EXPECT_TRUE(hasSemanticFlag(FlagID::F_nneg, *firstInstruction(*M, "zext")));
-  EXPECT_TRUE(hasSemanticFlag(FlagID::F_samesign, *firstInstruction(*M, "icmp")));
-  EXPECT_TRUE(hasSemanticFlag(FlagID::F_inalloca, *firstInstruction(*M, "alloca")));
+  EXPECT_TRUE(
+      hasSemanticFlag(FlagID::F_samesign, *firstInstruction(*M, "icmp")));
+  EXPECT_TRUE(
+      hasSemanticFlag(FlagID::F_inalloca, *firstInstruction(*M, "alloca")));
   EXPECT_TRUE(hasSemanticFlag(FlagID::F_nnan, *firstInstruction(*M, "fadd")));
 
   // A flag an instruction cannot carry is absent.
   EXPECT_FALSE(hasSemanticFlag(FlagID::F_exact, *firstInstruction(*M, "add")));
-  EXPECT_FALSE(hasSemanticFlag(FlagID::F_disjoint, *firstInstruction(*M, "add")));
-  EXPECT_FALSE(hasSemanticFlag(FlagID::F_inalloca, *firstInstruction(*M, "add")));
-  EXPECT_FALSE(hasSemanticFlag(FlagID::F_volatile, *firstInstruction(*M, "add")));
-  EXPECT_FALSE(hasSemanticFlag(FlagID::F_inbounds, *firstInstruction(*M, "add")));
+  EXPECT_FALSE(
+      hasSemanticFlag(FlagID::F_disjoint, *firstInstruction(*M, "add")));
+  EXPECT_FALSE(
+      hasSemanticFlag(FlagID::F_inalloca, *firstInstruction(*M, "add")));
+  EXPECT_FALSE(
+      hasSemanticFlag(FlagID::F_volatile, *firstInstruction(*M, "add")));
+  EXPECT_FALSE(
+      hasSemanticFlag(FlagID::F_inbounds, *firstInstruction(*M, "add")));
   EXPECT_FALSE(hasSemanticFlag(FlagID::F_nusw, *firstInstruction(*M, "add")));
-  EXPECT_FALSE(hasSemanticFlag(FlagID::F_samesign, *firstInstruction(*M, "add")));
+  EXPECT_FALSE(
+      hasSemanticFlag(FlagID::F_samesign, *firstInstruction(*M, "add")));
   // The flags of floating-point operations are not carried by integers.
   EXPECT_FALSE(hasSemanticFlag(FlagID::F_nnan, *firstInstruction(*M, "add")));
   EXPECT_FALSE(hasSemanticFlag(FlagID::F_fast, *firstInstruction(*M, "add")));

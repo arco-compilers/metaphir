@@ -7,8 +7,8 @@
 //===----------------------------------------------------------------------===//
 
 #include "TransformTest.h"
-#include "metaphir/Transforms/Lowering/Passes.h"
 #include "metaphir/Dialect/Expr/ExprDialect.h"
+#include "metaphir/Transforms/Lowering/Passes.h"
 
 using namespace llvm;
 using namespace llvm::metaphir;

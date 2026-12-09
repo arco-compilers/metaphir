@@ -66,7 +66,8 @@ void emitConstraintOperators(const RecordKeeper &Records, raw_ostream &OS) {
                       "the operator takes fewer arguments than its minimum");
   }
   for (const Record *A : Aliases)
-    CheckSpelling(A, A->getValueAsString("Spelling"), A->getValueAsString("Kind"));
+    CheckSpelling(A, A->getValueAsString("Spelling"),
+                  A->getValueAsString("Kind"));
   for (const Record *C : Coercions) {
     checkSort(Sorts, C, C->getValueAsString("Src"));
     checkSort(Sorts, C, C->getValueAsString("Dst"));

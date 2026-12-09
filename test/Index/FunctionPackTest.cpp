@@ -1,10 +1,10 @@
 #include "metaphir/Index/FunctionPack.h"
 #include "metaphir/Index/FunctionPacker.h"
 #include "llvm/AsmParser/Parser.h"
+#include "llvm/IR/Constants.h"
 #include "llvm/IR/DiagnosticInfo.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/GlobalVariable.h"
-#include "llvm/IR/Constants.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/LLVMContext.h"
 #include "llvm/IR/Metadata.h"
@@ -442,10 +442,11 @@ TEST_F(FunctionPackTest, RejectsMalformedPacks) {
 
 TEST_F(FunctionPackTest, RejectsCountsThatDoNotFitThePack) {
   // Function 0 and a count of 1000 uses, but no use follows.
-  EXPECT_TRUE(
-      errorToBool(FunctionPack::decode(std::string("\0\xe8\x07", 3)).takeError()));
+  EXPECT_TRUE(errorToBool(
+      FunctionPack::decode(std::string("\0\xe8\x07", 3)).takeError()));
   // Function 0 and one use, which is cut off.
-  EXPECT_TRUE(errorToBool(FunctionPack::decode(std::string("\0\1", 2)).takeError()));
+  EXPECT_TRUE(
+      errorToBool(FunctionPack::decode(std::string("\0\1", 2)).takeError()));
   // Function 0 and one use whose count does not fit an unsigned.
   std::string Encoded;
   raw_string_ostream OS(Encoded);

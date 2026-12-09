@@ -4,7 +4,8 @@ namespace llvm {
 namespace metaphir {
 namespace mpir {
 
-template <> mlir::FailureOr<Sort> parseEnumerator<Sort>(mlir::AsmParser &Parser) {
+template <>
+mlir::FailureOr<Sort> parseEnumerator<Sort>(mlir::AsmParser &Parser) {
   SMLoc Loc = Parser.getCurrentLocation();
   StringRef Name;
   if (Parser.parseKeyword(&Name))
