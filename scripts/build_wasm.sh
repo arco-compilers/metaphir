@@ -134,6 +134,10 @@ fi
 if [ ! -x "$NATIVE_BIN/mlir-tblgen" ]; then
     NATIVE_BIN="$BUILD_DIR/host/bin"
 fi
+if [ ! -x "$NATIVE_BIN/mlir-tblgen" ]; then
+    echo "Error: no native mlir-tblgen; run scripts/prepare_llvm.sh first." >&2
+    exit 1
+fi
 
 # metaphir-tblgen runs on this machine, against a native build of the same
 # llvm-project: the one that built the table generators, or the native tree.
@@ -145,6 +149,10 @@ elif [ -f "$BASE_DIR/llvm-project/build/install/lib/cmake/llvm/LLVMConfig.cmake"
     NATIVE_LLVM_DIR="$BASE_DIR/llvm-project/build/install/lib/cmake/llvm"
 else
     NATIVE_LLVM_DIR="$BASE_DIR/llvm-project/build/lib/cmake/llvm"
+fi
+if [ ! -f "$NATIVE_LLVM_DIR/LLVMConfig.cmake" ]; then
+    echo "Error: no native LLVM build; run scripts/prepare_llvm.sh first." >&2
+    exit 1
 fi
 cmake -G Ninja -S "$BASE_DIR/scripts/tblgen-host" -B "$BUILD_DIR/tblgen" \
     -DCMAKE_BUILD_TYPE=Release -DLLVM_DIR="$NATIVE_LLVM_DIR" \

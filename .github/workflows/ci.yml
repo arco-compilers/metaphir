@@ -136,9 +136,9 @@ jobs:
         with:
           key: wasm-${{ needs.llvm.outputs.key }}-${{ hashFiles('scripts/build_wasm.sh') }}
           path: build-wasm/llvm
-      # For the native llvm-tblgen that building them uses.
+      # For the native table generators: llvm-tblgen, which building them
+      # uses, and mlir-tblgen and metaphir-tblgen, which every build uses.
       - name: Restore LLVM
-        if: steps.wasm-llvm.outputs.cache-hit != 'true'
         uses: actions/cache/restore@v4
         with:
           key: ${{ needs.llvm.outputs.key }}
