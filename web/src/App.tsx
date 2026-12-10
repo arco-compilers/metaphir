@@ -583,7 +583,7 @@ export function App() {
         <a
           id="github-link"
           className="icon-link"
-          href="https://github.com/xuhongxu96/metaphir"
+          href="https://github.com/arco-compilers/metaphir"
           target="_blank"
           rel="noreferrer"
           title="MetaphIR on GitHub"
